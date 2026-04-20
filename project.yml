@@ -1,0 +1,60 @@
+name: ClaudeBar
+options:
+  bundleIdPrefix: com.cengo
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  ClaudeBar:
+    type: application
+    platform: macOS
+    sources:
+      - path: ClaudeBar
+        excludes:
+          - "Resources/Assets.xcassets/AppIcon.appiconset"
+    resources:
+      - path: ClaudeBar/Resources/Assets.xcassets
+      - path: ClaudeBar/Resources/Info.plist
+        buildPhase: none
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cengo.claudebar
+        PRODUCT_NAME: ClaudeBar
+        INFOPLIST_FILE: ClaudeBar/Resources/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_ENTITLEMENTS: ""
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        ARCHS: "$(ARCHS_STANDARD)"
+        SWIFT_STRICT_CONCURRENCY: complete
+    info:
+      path: ClaudeBar/Resources/Info.plist
+      properties:
+        LSUIElement: false
+        CFBundleName: ClaudeBar
+        CFBundleDisplayName: ClaudeBar
+
+  ClaudeBarTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: ClaudeBarTests
+    dependencies:
+      - target: ClaudeBar
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cengo.claudebar.tests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/ClaudeBar.app/Contents/MacOS/ClaudeBar"
+        BUNDLE_LOADER: "$(TEST_HOST)"
